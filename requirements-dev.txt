@@ -1,3 +1,5 @@
 -r requirements.txt
 flet-cli==0.86.5
 pyinstaller==6.21.0
+Pillow==13.0.0
+resvg-py==0.5.0

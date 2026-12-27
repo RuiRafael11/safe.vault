@@ -8,6 +8,7 @@ from cofre_local.ui_flet.components import (
     credential_row,
     glass_card,
     glass_text_field,
+    label_button,
     pill_button,
     security_badge,
 )
@@ -25,7 +26,10 @@ class ComponentTests(unittest.TestCase):
             palette = get_palette(theme)
             self.assertIsInstance(glass_card(ft.Text("x"), palette), ft.Container)
             self.assertIsInstance(security_badge(palette), ft.Container)
-            self.assertIsInstance(pill_button("Guardar", palette, None, primary=True), ft.Button)
+            for primary in (True, False):
+                button = label_button(pill_button("Guardar", palette, None, primary=primary))
+                self.assertIsInstance(button, ft.Button)
+                self.assertEqual(button.content, "Guardar")
             self.assertIsInstance(glass_text_field(palette, label="Nome"), ft.TextField)
 
     def test_credential_row_never_displays_password(self) -> None:

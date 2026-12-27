@@ -1,14 +1,14 @@
-# Safe.Vault — Cofre Local
+# Cofre Local
 
 ![Python](https://img.shields.io/badge/Python-3.14-3776AB?logo=python&logoColor=white)
 ![Plataforma](https://img.shields.io/badge/Plataforma-Windows-0078D4)
-![Versão](https://img.shields.io/badge/Vers%C3%A3o-1.3.0-2EA043)
+![Versão](https://img.shields.io/badge/Vers%C3%A3o-1.9.0-2EA043)
 
 Gestor de palavras-passe para Windows, totalmente offline. Os dados ficam num
 ficheiro `.vault` controlado pelo utilizador; não existe conta, servidor ou
 sincronização automática.
 
-Versão atual: **1.3.0**.
+Versão atual: **1.9.0**.
 
 ## O que faz
 
@@ -32,14 +32,42 @@ preferências de interface e o caminho do último cofre ficam separadamente em
 
 ## Interface
 
-A interface desktop é construída com Flet:
+A interface desktop é construída com Flet e tem quatro temas. Respeita as
+preferências de animação e de transparência do Windows.
 
-- glassmorphism discreto, botões em cápsula e tipografia Inter incluída;
-- temas Pearl, Midnight, Aurora e Graphite;
-- transições curtas que respeitam automaticamente a preferência de animações
-  do Windows, sem adicionar um botão de “menos animações”;
-- pesquisa, filtros, ordenação por nome, recentes ou favoritos, edição em página
-  própria e gerador configurável de palavras-passe.
+| Atalho | Ação |
+| --- | --- |
+| Enter | Desbloquear o cofre |
+| Ctrl+F | Pesquisar |
+| Ctrl+N | Nova credencial |
+| Ctrl+L | Bloquear |
+
+## Desempenho
+
+Tempo desde a ação até ao ecrã desenhado, face à versão 1.3.0:
+
+| Operação | 100 contas, 1.3.0 | 100 contas, 1.9.0 | 1000 contas, 1.3.0 | 1000 contas, 1.9.0 |
+| --- | ---: | ---: | ---: | ---: |
+| Abrir a lista | 154 ms | **89 ms** (−42%) | 1503 ms | **86 ms** (−94%) |
+| Selecionar uma conta | 149 ms | **35 ms** (−77%) | 1629 ms | **36 ms** (−98%) |
+| Mostrar a palavra-passe | 143 ms | **30 ms** (−79%) | 1581 ms | **30 ms** (−98%) |
+| Pesquisar | 45 ms | **31 ms** (−32%) | 142 ms | **36 ms** (−75%) |
+
+O tempo deixou de crescer com o número de contas:
+
+- a lista cria 40 linhas de cada vez, à medida que se desliza;
+- selecionar uma conta atualiza só as linhas e o painel afetados;
+- mostrar a palavra-passe redesenha uma única linha;
+- os logótipos são lidos um a um de um único ficheiro, só quando aparecem.
+
+O desbloqueio não foi acelerado: o tempo da derivação da chave protege o cofre.
+
+Mediana de três rondas alternadas no mesmo computador, com contas sintéticas. Os valores variam com o
+equipamento. Para repetir, com outra cópia do código como termo de comparação opcional:
+
+```powershell
+.\.venv\Scripts\python.exe tools\benchmark.py 1000 [pasta-de-outra-versao]
+```
 
 ## Segurança
 
@@ -120,14 +148,16 @@ Se o PowerShell impedir a ativação, usa diretamente
 | Caminho | Responsabilidade |
 | --- | --- |
 | `src/cofre_local/vault.py` | Cifragem, validação, ficheiros, backups e sessões |
+| `src/cofre_local/logos.py` | Leitura dos logótipos locais |
 | `src/cofre_local/ui_flet/` | Interface, temas, componentes e preferências |
 | `tests/` | Testes de armazenamento, segurança, interface e versão |
 | `tools/build.ps1` | Testes e criação do executável para Windows |
+| `tools/benchmark.py` | Medição de tempos com contas sintéticas |
 | `docs/SEGURANCA.md` | Limites de segurança e recuperação |
 
 Os testes usam dados sintéticos e ficheiros temporários. Não precisam de abrir
 um cofre pessoal. Consulta também [Segurança e recuperação](docs/SEGURANCA.md)
-e as [alterações da versão 1.3.0](docs/CHANGELOG.md).
+e as [alterações da versão 1.9.0](docs/CHANGELOG.md).
 
 Para criar o executável de distribuição e respetivos metadados:
 
@@ -139,9 +169,32 @@ O comando executa primeiro os testes e produz `outputs/CofreLocal.exe`,
 `outputs/CofreLocal-SHA256.txt` e `outputs/CofreLocal-version.json`. O binário
 não deve ser colocado num repositório de código.
 
+Para verificar visualmente a interface desktop com dados fictícios, sem abrir
+o cofre pessoal nem carregar ou guardar as preferências reais:
+
+```powershell
+.\.venv\Scripts\python.exe tools\verify_liquid_ui.py
+```
+
+Este comando percorre a aplicação, valida os fluxos principais e a limpeza dos
+dados ao bloquear. Os resultados ficam em `outputs/ui-check/`.
+
 ## Dependências de terceiros
 
 A aplicação inclui a fonte Inter sob a SIL Open Font License 1.1. O texto da
 licença está em `assets/fonts/OFL-Inter.txt`.
+
+### Logótipos dos serviços
+
+A aplicação inclui cerca de 4600 logótipos em `assets/logos.pack` e nunca os procura na internet: pedir um logótipo
+a um site revelaria em que serviços existem contas. São um auxílio visual e não confirmam que um endereço é genuíno.
+
+- [Simple Icons](https://github.com/simple-icons/simple-icons) 16.41.0, CC0 1.0
+- [SVG Logos](https://github.com/gilbarbara/logos), pelo pacote `@iconify-json/logos` 1.2.21, CC0 1.0
+- [Font Awesome Free Brands](https://fontawesome.com), pelo pacote `@iconify-json/fa6-brands` 1.2.6,
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), convertidos para PNG
+
+As marcas pertencem aos respetivos titulares. O pacote é gerado com `tools/build_logo_pack.py`, que confirma o
+SHA-512 de cada origem.
 
 A licença da aplicação Cofre Local ainda está por definir.

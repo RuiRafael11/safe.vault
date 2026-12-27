@@ -29,7 +29,7 @@ try {
 
     & $Python -c "from flet_cli.cli import main; main()" pack run_cofre.py `
         --name CofreLocal `
-        --icon assets\cofre_local.ico `
+        --icon assets\brand\cofre-ghost.ico `
         --distpath dist `
         --add-data assets:assets `
         --product-name "Cofre Local" `
@@ -38,8 +38,8 @@ try {
         --file-version $fileVersion `
         --company-name "Cofre Local" `
         --copyright "Copyright 2026" `
-        --hidden-import cofre_local.app cofre_local.ui_flet.app `
-            cofre_local.ui_flet.components cofre_local.ui_flet.motion `
+        --hidden-import cofre_local.app cofre_local.logos cofre_local.ui_flet.app `
+            cofre_local.ui_flet.components cofre_local.ui_flet.liquid cofre_local.ui_flet.motion `
             cofre_local.ui_flet.preferences cofre_local.ui_flet.theme `
             cofre_local.vault `
         --yes
