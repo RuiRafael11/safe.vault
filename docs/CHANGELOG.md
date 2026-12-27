@@ -1,36 +1,36 @@
-# Alterações
+# Changelog
 
 ## 1.9.0
 
-Reúne o trabalho feito desde a versão 1.3.0.
+Covers all work since version 1.3.0.
 
-### Desempenho
+### Performance
 
-- Com 1000 contas, abrir a lista passou de 1503 para 86 ms e selecionar uma conta de 1629 para 36 ms.
-- A lista cria 40 linhas de cada vez, e cada ação atualiza só o que muda.
-- `tools/benchmark.py` mede e compara versões com contas sintéticas.
+- With 1000 accounts, opening the list went from 1503 to 86 ms and selecting an account from 1629 to 36 ms.
+- The list builds 40 rows at a time, and each action updates only what changed.
+- `tools/benchmark.py` times and compares versions with synthetic accounts.
 
-### Segurança e privacidade
+### Security and privacy
 
-- A palavra-passe revelada volta a ficar oculta quando a janela perde o foco.
-- A máscara tem comprimento fixo e os campos não alimentam sugestões de escrita.
-- A área de transferência só é limpa se a aplicação lá tiver copiado algo.
-- Uma nova palavra-passe mestra exige 15 caracteres. Os cofres anteriores continuam a abrir.
-- Cerca de 4600 logótipos incluídos na aplicação, sem consultas à internet, e esquecidos ao bloquear.
+- A revealed password is hidden again when the window loses focus.
+- The mask has a fixed length, and fields do not feed typing suggestions.
+- The clipboard is cleared only if the app put something there.
+- A new master password needs 15 characters. Existing vaults still open.
+- About 4600 logos ship with the app, with no internet lookups, and are forgotten on lock.
 
-### Utilização
+### Usage
 
-- Interface renovada.
-- Enter desbloqueia. Ctrl+F pesquisa, Ctrl+N cria uma credencial e Ctrl+L bloqueia.
+- Refreshed interface.
+- Enter unlocks. Ctrl+F searches, Ctrl+N creates a login and Ctrl+L locks.
 
-O formato do cofre, a derivação da chave e a cifragem não mudaram.
+The vault format, key derivation and encryption did not change.
 
 ## 1.3.0
 
-- Interface Flet com superfícies neutras, separadores discretos e foco azul.
-- Quatro temas: Pearl, Midnight, Aurora e Graphite; Midnight por predefinição.
-- Editor de credenciais em página própria, com ações fora da área de scroll.
-- Nova identidade visual e ícone para Windows.
-- Transições que respeitam a preferência de animações do Windows.
+- Flet interface with neutral surfaces, subtle dividers and blue focus.
+- Four themes: Pearl, Midnight, Aurora and Graphite, with Midnight as the default.
+- Login editor on its own page, with actions outside the scroll area.
+- New visual identity and Windows icon.
+- Transitions follow the Windows animation preference.
 
-O formato do cofre mantém a versão 1, com AES-256-GCM e scrypt.
+The vault format stays at version 1, with AES-256-GCM and scrypt.

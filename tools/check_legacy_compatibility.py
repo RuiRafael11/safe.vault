@@ -10,7 +10,7 @@ from PyInstaller.archive.readers import CArchiveReader
 from cofre_local.vault import VaultSession
 
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument('executable', type=Path, help='Caminho do executável antigo a verificar')
+parser.add_argument('executable', type=Path, help='Path of the old executable to check')
 args = parser.parse_args()
 archive = CArchiveReader(str(args.executable)).open_embedded_archive('PYZ.pyz')
 code = archive.extract('cofre_local.app')

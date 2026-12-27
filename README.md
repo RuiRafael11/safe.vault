@@ -1,64 +1,65 @@
 <div align="center">
 
-<img src="docs/images/logo.png" width="112" alt="Logótipo do Cofre Local">
+<img src="docs/images/logo.png" width="112" alt="Cofre Local logo">
 
 # Cofre Local
 
-Gestor de palavras-passe para Windows, totalmente offline.
+A fully offline password manager for Windows.
 
-![Versão](https://img.shields.io/badge/Vers%C3%A3o-1.9.0-4F5BD5)
-![Plataforma](https://img.shields.io/badge/Plataforma-Windows-0078D4)
+![Version](https://img.shields.io/badge/Version-1.9.0-4F5BD5)
+![Platform](https://img.shields.io/badge/Platform-Windows-0078D4)
 ![Python](https://img.shields.io/badge/Python-3.14-3776AB?logo=python&logoColor=white)
-![Cifragem](https://img.shields.io/badge/Cifragem-AES--256--GCM-2EA043)
+![Encryption](https://img.shields.io/badge/Encryption-AES--256--GCM-2EA043)
+[![License](https://img.shields.io/badge/License-MIT-blue)](LICENSE)
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="docs/images/cofre-pearl.png">
-  <img src="docs/images/cofre-midnight.png" width="820" alt="Lista de contas e detalhes de uma credencial, com dados fictícios">
+  <img src="docs/images/cofre-midnight.png" width="820" alt="Account list and the details of one login, with sample data">
 </picture>
 
 </div>
 
-Os dados ficam num ficheiro `.vault` cifrado que só tu controlas. Não existe conta, servidor
-nem sincronização automática.
+Your data stays in an encrypted `.vault` file that only you control. There is no account, server
+or automatic sync. The app itself is in Portuguese; *Cofre Local* means "local vault".
 
-## O que faz
+## What it does
 
-- Guarda credenciais com utilizador, palavra-passe, endereço, categoria e notas.
-- Pesquisa e organiza as contas, com favoritos e logótipos dos serviços.
-- Gera palavras-passe fortes.
-- Bloqueia sozinho ao fim de 1 a 60 minutos.
-- Exporta cópias cifradas para levares o cofre para outro computador.
+- Stores logins with username, password, address, category and notes.
+- Searches and sorts accounts, with favourites and service logos.
+- Generates strong passwords.
+- Locks itself after 1 to 60 minutes.
+- Exports encrypted copies, so you can take the vault to another computer.
 
-## Segurança
+## Security
 
-- O cofre completo é cifrado com AES-256-GCM, com um nonce novo em cada gravação.
-- A chave deriva da palavra-passe mestra com scrypt (`N=2^17`, `r=8`, `p=1`) e salt aleatório.
-- A área de transferência é limpa após 30 segundos, se ainda tiver o que a aplicação copiou.
-- A pesquisa nunca lê as palavras-passe.
-- Os logótipos vêm incluídos. A aplicação nunca os procura na internet.
+- The whole vault is encrypted with AES-256-GCM, using a new nonce for every save.
+- The key is derived from the master password with scrypt (`N=2^17`, `r=8`, `p=1`) and a random salt.
+- The clipboard is cleared after 30 seconds if it still holds what the app copied.
+- Search never reads passwords.
+- Logos ship with the app. It never looks them up online.
 
 > [!IMPORTANT]
-> A palavra-passe mestra não é guardada e não pode ser recuperada.
+> The master password is not stored and cannot be recovered.
 
-Os limites desta proteção estão em [Segurança e recuperação](docs/SEGURANCA.md).
+See [Security and recovery](docs/SECURITY.md) for the limits of this protection.
 
-## Desempenho
+## Performance
 
-Tempo desde a ação até ao ecrã desenhado, face à versão 1.3.0:
+Time from the action to the drawn frame, compared with version 1.3.0:
 
-| Operação | 100 contas, 1.3.0 | 100 contas, 1.9.0 | 1000 contas, 1.3.0 | 1000 contas, 1.9.0 |
+| Action | 100 accounts, 1.3.0 | 100 accounts, 1.9.0 | 1000 accounts, 1.3.0 | 1000 accounts, 1.9.0 |
 | --- | ---: | ---: | ---: | ---: |
-| Abrir a lista | 154 ms | **89 ms** (−42%) | 1503 ms | **86 ms** (−94%) |
-| Selecionar uma conta | 149 ms | **35 ms** (−77%) | 1629 ms | **36 ms** (−98%) |
-| Mostrar a palavra-passe | 143 ms | **30 ms** (−79%) | 1581 ms | **30 ms** (−98%) |
-| Pesquisar | 45 ms | **31 ms** (−32%) | 142 ms | **36 ms** (−75%) |
+| Open the list | 154 ms | **89 ms** (−42%) | 1503 ms | **86 ms** (−94%) |
+| Select an account | 149 ms | **35 ms** (−77%) | 1629 ms | **36 ms** (−98%) |
+| Reveal the password | 143 ms | **30 ms** (−79%) | 1581 ms | **30 ms** (−98%) |
+| Search | 45 ms | **31 ms** (−32%) | 142 ms | **36 ms** (−75%) |
 
-Com 1000 contas, a aplicação responde quase tão depressa como com 100.
-[Como foi medido](docs/DESENVOLVIMENTO.md#desempenho).
+With 1000 accounts, the app responds almost as quickly as with 100.
+[How this was measured](docs/DEVELOPMENT.md#performance).
 
-## Começar
+## Getting started
 
-Requer Windows e Python 3.14. Só a instalação precisa de internet.
+You need Windows and Python 3.14. Only the installation uses the internet.
 
 ```powershell
 git clone https://github.com/RuiRafael11/safe.vault.git
@@ -68,21 +69,23 @@ python -m venv .venv
 .\.venv\Scripts\python.exe run_cofre.py
 ```
 
-Escolhe **Criar novo cofre** e usa uma palavra-passe mestra longa e única.
+Choose **Criar novo cofre** (create a new vault) and pick a long, unique master password.
 
-| Atalho | Ação |
+| Shortcut | Action |
 | --- | --- |
-| Enter | Desbloquear o cofre |
-| Ctrl+F | Pesquisar |
-| Ctrl+N | Nova credencial |
-| Ctrl+L | Bloquear |
+| Enter | Unlock the vault |
+| Ctrl+F | Search |
+| Ctrl+N | New login |
+| Ctrl+L | Lock |
 
-## Documentação
+## Documentation
 
-- [Utilização e cópias de segurança](docs/UTILIZACAO.md)
-- [Segurança e recuperação](docs/SEGURANCA.md)
-- [Desenvolvimento, testes e criação do executável](docs/DESENVOLVIMENTO.md)
-- [Alterações por versão](docs/CHANGELOG.md)
-- [Licenças de terceiros](docs/TERCEIROS.md)
+- [Usage and backups](docs/USAGE.md)
+- [Security and recovery](docs/SECURITY.md)
+- [Development, tests and building the executable](docs/DEVELOPMENT.md)
+- [Changelog](docs/CHANGELOG.md)
+- [Third-party licences](docs/THIRD_PARTY.md)
 
-A licença da aplicação Cofre Local ainda está por definir.
+## License
+
+[MIT](LICENSE). The bundled font and service logos keep [their own licences](docs/THIRD_PARTY.md).

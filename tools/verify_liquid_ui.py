@@ -111,7 +111,7 @@ def main(page: ft.Page) -> None:
             app._reset_filters()
             assert app.sort_mode == "Nome" and app.selected_filter == "Todas"
             assert len(app._rows) == 5
-            RESULT["checks"].append("Filtro, ordenação e reposição testados pelos controlos")
+            RESULT["checks"].append("Filter, sort and reset work from their controls")
             await capture("reset")
             app.show_entry_editor()
             save = next(c for c in descendants(app.switcher.content)
@@ -119,7 +119,7 @@ def main(page: ft.Page) -> None:
             await save.on_click(None)
             assert any(isinstance(c, ft.Text) and c.value == "Dê um nome a esta credencial."
                        for c in descendants(app.switcher.content))
-            RESULT["checks"].append("Nome obrigatório validado")
+            RESULT["checks"].append("Required name is validated")
             await capture("editor-midnight")
             page.window.width, page.window.height = 940, 620
             page.update()
@@ -148,7 +148,7 @@ def main(page: ft.Page) -> None:
             assert copy.content == "Copiado"
             await asyncio.sleep(1)
             assert copy.icon == ft.Icons.CONTENT_COPY_ROUNDED
-            RESULT["checks"].append("Copiar confirma no próprio botão")
+            RESULT["checks"].append("Copy confirms on its own button")
             glass = app._actions_host.content
             pointer = glass.content
             pointer.on_enter(None)
@@ -178,7 +178,7 @@ def main(page: ft.Page) -> None:
             assert app._actions_host.content.content.content.blur is None
             page.window.height = 760
             await asyncio.sleep(.5)
-            RESULT["checks"].append("Vidro responde ao ponteiro e o conteúdo dissolve-se por baixo da barra")
+            RESULT["checks"].append("Glass reacts to the pointer and content fades under the bar")
             app._confirm_delete(app._selected_entry())
             press = lambda key: app._on_keyboard(SimpleNamespace(key=key, ctrl=True))
             press("N")
@@ -225,17 +225,17 @@ def main(page: ft.Page) -> None:
             assert app._selected_entry()["title"] == "Conta 149"
             app.show_dashboard()
             assert app.selected_id in app._rows
-            RESULT["checks"].append("Lista longa carrega ao deslizar e mantém a conta selecionada")
+            RESULT["checks"].append("A long list loads on scroll and keeps the selected account")
             restored = app.session.snapshot()
             restored["entries"] = keep["entries"]
             app.session.apply(restored)
             app.show_dashboard()
-            RESULT["checks"].append("Logótipos do pacote local")
+            RESULT["checks"].append("Logos come from the local pack")
             app.show_settings()
             app._change_master_dialog()
             await capture("master-dialog")
             page.pop_dialog()
-            RESULT["checks"].append("Atalhos e diálogos de geração, eliminação e palavra-passe mestra")
+            RESULT["checks"].append("Shortcuts and the generator, delete and master password dialogs")
             app.show_dashboard()
             page.window.width, page.window.height = 1600, 900
             await capture("dashboard-1600")
@@ -252,7 +252,7 @@ def main(page: ft.Page) -> None:
             press("L")
             assert app._password_slot is None and app._actions_host is None
             assert app.session is None and all(field.value == "" for field in fields)
-            RESULT["checks"].append("Bloquear limpa o rascunho e fecha a sessão")
+            RESULT["checks"].append("Locking clears the draft and closes the session")
             await asyncio.sleep(1)
             await capture("unlock-midnight")
             field = next(c for c in descendants(app.switcher.content) if isinstance(c, ft.TextField))
@@ -273,7 +273,7 @@ def main(page: ft.Page) -> None:
             app.selected_id = None
             app.show_dashboard()
             await capture("empty")
-            RESULT["checks"].append("Enter desbloqueia, palavra-passe errada é recusada, cofre vazio orienta")
+            RESULT["checks"].append("Enter unlocks, a wrong password is refused, an empty vault guides the user")
             RESULT["passed"] = True
         except Exception:
             RESULT["error"] = traceback.format_exc()

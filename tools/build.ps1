@@ -18,13 +18,13 @@ try {
 
     $version = (& $Python -c "from cofre_local import __version__; print(__version__)").Trim()
     if ($LASTEXITCODE -ne 0 -or $version -notmatch '^\d+\.\d+\.\d+$') {
-        throw "Não foi possível obter uma versão válida de cofre_local.__version__."
+        throw "Could not read a valid version from cofre_local.__version__."
     }
     $fileVersion = "$version.0"
 
     & $Python -m unittest discover -s tests -v
     if ($LASTEXITCODE -ne 0) {
-        throw "Os testes falharam; o executável não foi criado."
+        throw "The tests failed; the executable was not built."
     }
 
     & $Python -c "from flet_cli.cli import main; main()" pack run_cofre.py `
@@ -44,12 +44,12 @@ try {
             cofre_local.vault `
         --yes
     if ($LASTEXITCODE -ne 0) {
-        throw "O empacotamento terminou com o código $LASTEXITCODE."
+        throw "Packaging exited with code $LASTEXITCODE."
     }
 
     $artifact = Join-Path $projectRoot "dist\CofreLocal.exe"
     if (-not (Test-Path -LiteralPath $artifact)) {
-        throw "O empacotamento não produziu dist\CofreLocal.exe."
+        throw "Packaging did not produce dist\CofreLocal.exe."
     }
     $releaseDirectory = Join-Path $projectRoot $OutputDirectory
     New-Item -ItemType Directory -Force -Path $releaseDirectory | Out-Null

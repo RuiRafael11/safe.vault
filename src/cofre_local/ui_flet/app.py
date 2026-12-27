@@ -115,8 +115,8 @@ class CofreLocalFletApp:
 
     def _configure_page(self) -> None:
         self.page.title = "Cofre Local"
-        # O produto é desktop; o renderer WebGL usado apenas nos testes visuais
-        # não carrega de forma fiável fontes variáveis locais.
+        # The product is a desktop app; the WebGL renderer used only in visual tests
+        # does not load local variable fonts reliably.
         if not self.page.web:
             self.page.fonts = {"Inter": "fonts/Inter-Variable.ttf"}
         self.page.theme = page_theme(self.palette)
@@ -1759,7 +1759,7 @@ class CofreLocalFletApp:
         try:
             await self.page.window.close()
         except RuntimeError:
-            # O cliente oculto pode encerrar a sessão antes da callback de teste.
+            # The hidden client may close the session before the test callback.
             pass
 
     def _on_close(self, _event: Any = None) -> None:

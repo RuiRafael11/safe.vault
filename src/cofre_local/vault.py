@@ -34,15 +34,15 @@ class VaultError(Exception):
 
 
 class InvalidMasterPassword(VaultError):
-    """A palavra-passe mestra está errada ou o ficheiro foi alterado."""
+    """The master password is wrong or the file was changed."""
 
 
 class InvalidVaultFile(VaultError):
-    """O ficheiro não tem um formato de cofre válido."""
+    """The file is not a valid vault."""
 
 
 class VaultBusyError(VaultError):
-    """O cofre já está aberto por outra instância."""
+    """The vault is already open in another instance."""
 
 
 class VaultChangedError(VaultError):
